@@ -1,0 +1,23 @@
+{
+  "name": "advent-of-code-2026",
+  "version": "0.0.0",
+  "description": "Solutions to the 2026 Advent of Code challenge.",
+  "homepage": "https://github.com/ryayak1460/advent-of-code-2026#readme",
+  "bugs": {
+    "url": "https://github.com/ryayak1460/advent-of-code-2026/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ryayak1460/advent-of-code-2026.git"
+  },
+  "license": "Apache-2.0",
+  "author": "Ryan Y.",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
