@@ -1,0 +1,33 @@
+# Copyright 2026 Ryan Y.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+#+title: Readme
+* Advent of Code Attempts
+
+My goal with this is to attempt to do the whole Advent of Code.  I want to do it in the following languages:
+- Scheme
+- Haskell
+- Prolog
+- Smalltalk
+- PERL
+
+  ...but I don't think I will be able to, simply because I don't know those other languages as well as I do JavaScript.
+
+* Running
+
+If you want to run the tests as I currently have them (I started with GitHub Gists, but now I need to move over the original browser-based code into unit tests), then simply run ~npm i~ to install Vitest, then run ~npm t~ to run all of the unit tests.
+
+For the Scheme code, I used GNU Guile.  You can try your hand at running the test suites if you like.
+
+This code is licensed under the Apache 2.0 license, since I don't plan to use any of this for anything serious.
