@@ -21,14 +21,28 @@ export const minify = barcode => {
   return value && value.join('')
 }
 
-const range = (a, b) => a > b ? [] : [a, ...range(a + 1, b)]
+const range = (a, b) => {
+  let value = []
+  for (let i = a; i < b; ++i) {
+    value.push(i)
+  }
+
+  return value
+}
+
 const toMinima = barcode => length => sections(barcode, length).reduce(
   (minimum, section) => letters(section).reduce(unify, minimum),
   placeholder(length))
 
-const sections = (barcode, length) => barcode.length < length
-  ? [barcode]
-  : [barcode.slice(0, length), ...sections(barcode.slice(length), length), length].filter(id)
+const sections = (barcode, length) => {
+  let value = []
+
+  for (let i = 0; i < barcode.length; i = i + length) {
+    value.push(barcode.slice(i, i + length))
+  }
+
+  return value.filter(id)
+}
 
 const id = v => v
 const letters = section => Array.from(section)
