@@ -69,12 +69,16 @@ describe('The fancy microwave', () => {
   })
 
   it('will correctly sum the values of all the numbers attainable in less than three button presses', () => {
-    expect(microwave.sum).toEqual(4268)
+    expect(microwave.sumInThrees).toEqual(4268)
   })
 
   it('will correctly handle the puzzle input', () => {
     const microwave = new FancyMicrowave(puzzleInput)
-    expect(microwave.sum).toBe(24710)
+    expect(microwave.sumInThrees).toBe(24710)
+  })
+
+  it('will sum all numbers appropriately', () => {
+    expect(microwave.sum).toBe(35332647)
   })
 
   describe('buttons', () => {
@@ -95,6 +99,15 @@ describe('The fancy microwave', () => {
         button.press()
         expect(button.context).toEqual(33)
       })
+
+      it('will not go past 4 digits', () => {
+        button.press()
+        button.press()
+        button.press()
+        button.press()
+        button.press()
+        expect(button.context).toEqual(3333)
+      })
     })
 
     describe('multiply', () => {
@@ -111,6 +124,13 @@ describe('The fancy microwave', () => {
         button.context = 123
         button.press()
         expect(button.context).toEqual(1353)
+      })
+
+      it('will do nothing when the number of digits would exceed 4', () => {
+        button = new Multiply(2)
+        button.context = 8192
+        button.press()
+        expect(button.context).toEqual(8192)
       })
     })
 

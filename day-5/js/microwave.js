@@ -40,41 +40,47 @@ export class FancyMicrowave {
   }
 
   get numbersInThree () {
+    return this.#findAllNumbersInNumberOfButtonPresses(3)
+  }
+
+  #findAllNumbersInNumberOfButtonPresses (number = this.#buttons.length) {
     let numbers = {}
-    const count = this.#buttons.length
-
-    for (let i = 0; i < count; ++i) {
-      let first = `${this.#buttons[i]}`, firstContext
-      this.#number = 0
-      this.press(i)
-      firstContext = this.#number
-      this.#includeIn(numbers, first)
-
-      for (let j = 0; j < count; ++j) {
-        let second = `${first}${this.#buttons[j]}`, secondContext
-        this.#number = firstContext
-        this.press(j)
-        secondContext = this.#number
-        this.#includeIn(numbers, second)
-
-        for (let k = 0; k < count; ++k) {
-          let third = `${second}${this.#buttons[k]}`
-          this.#number = secondContext
-          this.press(k)
-          this.#includeIn(numbers, third)
-        }
-      }
-    }
-
+    this.#recurse(numbers, number, 0, '')
     return numbers
   }
 
-  #includeIn (numbers, value) {
-    const keypresses = numbers[this.#number] || []
-    numbers[this.#number] = [...keypresses, value]
+  #recurse (results, levels, context, history) {
+    if (levels <= 0) {
+      return
+    }
+
+    this.#buttons.forEach((button, i) => {
+      const newHistory = `${history}${button}`
+      this.#number = context
+      this.press(i)
+      this.#includeIn(results, newHistory)
+      this.#recurse(results, levels - 1, this.#number, newHistory)
+    })
+  }
+
+  #includeIn (numbers, history) {
+    const existing = numbers[this.#number] || []
+    numbers[this.#number] = [...existing, history]
+  }
+
+  get sumInThrees () {
+    return this.#sum(this.numbersInThree)
+  }
+
+  #sum (value) {
+    return Object.keys(value).reduce((total, num) => total + parseInt(num), 0)
+  }
+
+  get allNumbers () {
+    return this.#findAllNumbersInNumberOfButtonPresses()
   }
 
   get sum () {
-    return Object.keys(this.numbersInThree).reduce((total, num) => total + parseInt(num), 0)
+    return this.#sum(this.allNumbers)
   }
 }
